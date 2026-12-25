@@ -22,8 +22,13 @@ export class ChartView implements OnDestroy {
       const cfg = this.config();
       const dark = this.ui.dark();
       Chart.defaults.color = dark ? '#94a3b8' : '#64748b';
-      Chart.defaults.borderColor = dark ? 'rgba(255,255,255,.08)' : 'rgba(15,23,42,.08)';
-      Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+      Chart.defaults.borderColor = dark ? 'rgba(255,255,255,.06)' : 'rgba(15,23,42,.08)';
+      Chart.defaults.font.family = '"Plus Jakarta Sans", Inter, system-ui, sans-serif';
+      Chart.defaults.plugins.tooltip.backgroundColor = dark ? 'rgba(14,16,25,.95)' : 'rgba(15,23,42,.92)';
+      Chart.defaults.plugins.tooltip.borderColor = 'rgba(155,133,255,.35)';
+      Chart.defaults.plugins.tooltip.borderWidth = 1;
+      Chart.defaults.plugins.tooltip.padding = 10;
+      Chart.defaults.plugins.tooltip.cornerRadius = 10;
       this.chart?.destroy();
       this.chart = new Chart(this.canvas().nativeElement, {
         ...cfg,

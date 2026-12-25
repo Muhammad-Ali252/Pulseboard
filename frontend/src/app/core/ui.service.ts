@@ -30,6 +30,6 @@ export class UiService {
       const saved = localStorage.getItem('pulseboard.theme');
       if (saved) return saved === 'dark';
     } catch { /* ignore */ }
-    return matchMedia('(prefers-color-scheme: dark)').matches;
+    return true; // dark is the signature look
   }
 }

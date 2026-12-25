@@ -6,13 +6,13 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pulseboard is a SaaS admin dashboard demo built with Angular and ASP.NET Core: revenue analytics, customers, orders, reports and role-based team management.">
-  <meta name="theme-color" content="#0b5fe0">
+  <meta name="theme-color" content="#08090f">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    try { if ((localStorage.getItem('pulseboard.theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try { if ((localStorage.getItem('pulseboard.theme') ?? 'dark') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
   </script>
 </head>
 <body>

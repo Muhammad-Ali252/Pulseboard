@@ -7,11 +7,11 @@ A full-stack admin dashboard for a subscription (SaaS) business: revenue analyti
 **Live demo:** https://pulseboard-dashboard.pages.dev
 Demo accounts are one click away on the sign-in page (Admin, Manager, Viewer).
 
-![Dashboard](docs/screenshots/dashboard-light.png)
+![Dashboard](docs/screenshots/dashboard-dark.png)
 
-| Dark mode | Mobile |
+| Sign in | Mobile |
 |---|---|
-| ![Dark mode](docs/screenshots/dashboard-dark.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile view"> |
+| ![Sign in](docs/screenshots/login.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile view"> |
 
 | Customers | Reports |
 |---|---|

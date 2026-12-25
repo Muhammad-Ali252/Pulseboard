@@ -23,6 +23,9 @@ const PATHS: Record<string, string> = {
   chevronLeft: 'm15 18-6-6 6-6',
   chevronRight: 'm9 18 6-6-6-6',
   refresh: 'M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6',
+  dollar: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  trendDown: 'm22 17-8.5-8.5-5 5L2 7m20 10h-6m6 0v-6',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
 };
 

@@ -84,8 +84,8 @@ export class ReportsPage {
       data: {
         labels: r.map(x => x.month),
         datasets: [
-          { type: 'bar', label: 'Revenue ($)', data: r.map(x => x.revenue), backgroundColor: '#1f7aff', borderRadius: 6, yAxisID: 'y' },
-          { type: 'line', label: 'Orders', data: r.map(x => x.orders), borderColor: '#14b8a6', backgroundColor: '#14b8a6', tension: 0.35, yAxisID: 'y1', pointRadius: 3 },
+          { type: 'bar', label: 'Revenue ($)', data: r.map(x => x.revenue), backgroundColor: '#7c5cff', borderRadius: 8, yAxisID: 'y' },
+          { type: 'line', label: 'Orders', data: r.map(x => x.orders), borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: 0.35, yAxisID: 'y1', pointRadius: 3 },
         ],
       } as ChartConfiguration['data'],
       options: {
