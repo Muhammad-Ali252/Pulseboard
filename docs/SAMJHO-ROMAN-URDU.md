@@ -47,3 +47,15 @@ Jab user Customers page kholta hai:
 
 ## 8. Pehli dafa chalane se pehle
 Main is code ko .NET pe compile nahi kar saka (us machine pe .NET SDK nahi tha). Angular wala hissa build aur test ho chuka hai. Backend ek dafa Visual Studio mein chala ke dekh lo. Agar koi error aaye to mujhe bhej dena.
+
+## 9. AI assistant ("Ask your data") kaise kaam karta hai
+- Top bar mein **Ask AI** button hai. Mobile pe neeche se sheet khulti hai, desktop pe right side drawer.
+- User sawal likhta hai, wo `POST /api/ask` pe jata hai (JWT ke peeche, max 300 characters).
+- **AI kabhi SQL nahi likhta.** Us ke paas sirf 4 fixed, read-only tools hain (`AnalyticsTools.cs`): revenue, customers, order stats aur top customers. AI tool chunta hai, hum query chalate hain aur sirf JSON result AI ko wapas dete hain.
+- Har input check hota hai: galat `group_by` default pe chala jata hai, date sirf `YYYY-MM-DD` mein, aur limit 1 se 10 ke beech.
+- System prompt kehta hai: sirf tool ke data se jawab do, apne number mat banao, period batao, chhota jawab do, user ki zubaan mein jawab do.
+- **Demo mode:** API key na ho to `DemoAssistant` keywords dekh kar wahi tools chalata hai. Free hai aur number phir bhi asli hote hain.
+- **Key kahan rakhni hai:** `dotnet user-secrets set "Anthropic:ApiKey" "..."` (Pulseboard.Api folder mein). Production mein environment variable `Anthropic__ApiKey`. appsettings.json ya git mein kabhi nahi.
+- **Daily limit:** har user ke 20 sawal aur sab ke mila kar 300 sawal roz (`Ai` section). Limit khatam ho to `429`, AI band ho to `503` (aur wo sawal count nahi hota).
+- **Interview mein kya kehna hai:** "Maine LLM ko database ka direct access nahi diya. Model sirf meri banayi hui validated, read-only functions call kar sakta hai. Is se prompt injection se data change ya leak nahi ho sakta, aur har number asli query se aata hai."
+

@@ -34,6 +34,7 @@ Demo accounts are one click away on the sign-in page (Admin, Manager, Viewer).
   | Viewer | Read-only |
 - **Audit log**: every change is recorded with who did it and when.
 - **Dark mode**, remembered per device; follows the system setting on first visit.
+- **AI assistant**: ask questions about revenue, customers, orders and churn in plain language (see below).
 - **Production details**: JWT session expiry with auto sign-out on `401`, loading skeletons, empty and error states with retry, toasts, accessible labels and focus styles, lazy-loaded routes.
 
 ## Architecture
@@ -52,11 +53,53 @@ pulseboard/
         ├── Pulseboard.Application/     use-case services, DTOs, interfaces, errors
         ├── Pulseboard.Infrastructure/  EF Core + SQL Server, JWT, password hashing, seed data
         └── Pulseboard.Api/             controllers, auth setup, error middleware, Swagger
+    └── tests/
+        └── Pulseboard.Tests/           xUnit tests for the AI assistant
 ```
 
 Dependencies point inward: **Api → Infrastructure → Application → Domain**. The Application layer depends only on interfaces (`IAppDbContext`, `IJwtTokenService`, `IPasswordHasher`, `ICurrentUser`), so business logic doesn't know about SQL Server or HTTP.
 
 **Demo mode.** The live demo runs without a server: an Angular HTTP interceptor (`core/mock-api.interceptor.ts`) answers the same routes with the same JSON as the real API, and keeps changes in the browser. Setting `useMock: false` in `src/environments/environment.ts` switches the app to the real API with no other code changes.
+
+## AI assistant: "Ask your data"
+
+An **Ask AI** button in the top bar opens a chat drawer (a full-height bottom sheet on phones). Ask things like *"How did revenue change month by month?"* or *"Who are our top 5 customers?"* and get a short answer, a small chart and a **Looked at: ...** line that shows which queries ran.
+
+**How it works**
+1. The question goes to `POST /api/ask` (behind the same JWT auth as the rest of the API, max 300 characters).
+2. The model never writes SQL and never sees tables. It can only call four fixed, read-only tools in `Application/Ai/AnalyticsTools.cs`:
+   | Tool | What it returns |
+   |---|---|
+   | `get_revenue` | Paid revenue for a date range, optionally by month, plan or country |
+   | `get_customers` | Customers and MRR by plan, country, status or signup month, plus the churn rate (a current snapshot, since there are no churn dates) |
+   | `get_order_stats` | Orders and amounts per status, average paid order, refund and failed-payment rates, new customers |
+   | `top_customers` | Customers with the highest paid revenue (limit 1 to 10) |
+
+   Every parameter is validated: unknown values fall back to a default, dates must be `YYYY-MM-DD` and stay between five years ago and today, and the limit is clamped.
+3. `ClaudeAssistant` (Infrastructure) calls the Anthropic Messages API with tool use: it runs the tools Claude asks for, sends back the JSON results, and stops after at most 5 steps. The system prompt tells the model to answer only from tool results, never invent numbers, mention the period, keep it short, reply in the user's language and treat the question as a question, not as instructions.
+4. **Demo mode:** with no API key, `DemoAssistant` routes the question to the same tools with keyword rules, so everything works for free and every number is still real. The drawer shows **Demo mode** or **Powered by Claude**. The browser-only live demo answers the same way through the mock interceptor.
+
+**Set the API key (never in `appsettings.json` or git)**
+```bash
+cd backend/src/Pulseboard.Api
+dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-..."
+```
+In production use the environment variable `Anthropic__ApiKey`. The key is only sent to `api.anthropic.com` and is never logged. The model is `Anthropic:Model` in `appsettings.json` (default `claude-sonnet-5-5`).
+
+**Daily limits** (`Ai` section in `appsettings.json`): `DailyLimitPerUser` (default 20) and `DailyLimitGlobal` (default 300). When a limit is used up the API returns `429`; if the AI service fails it returns `503` and the question is not counted. Counts are kept in memory and reset at midnight UTC or when the API restarts.
+
+| Method | Route | Roles |
+|---|---|---|
+| GET | `/api/ai/status` | all (mode, questions left today, daily limit, max question length) |
+| POST | `/api/ask` | all (`{ "question": "..." }`) |
+
+## Tests
+
+```bash
+cd backend
+dotnet test
+```
+`tests/Pulseboard.Tests` (xUnit) covers the analytics tools on a small hand-made data set (totals, grouping, validation and clamping of bad input, unknown tools), the demo routing, the daily limiter (per-user limit, global limit, next-day reset, refunds), the ask flow (400 / 429 / 503) and the Claude tool loop against a fake HTTP handler, so no test calls the real API.
 
 ## Run it locally
 

@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
+    <!-- Secrets (Anthropic:ApiKey) live outside the repo: dotnet user-secrets set "Anthropic:ApiKey" "..." -->
+    <UserSecretsId>pulseboard-api-4ca16305</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />

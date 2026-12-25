@@ -5,12 +5,13 @@ import { AuthService } from '../core/auth.service';
 import { UiService } from '../core/ui.service';
 import { environment } from '../../environments/environment';
 import { Icon } from '../shared/icon';
+import { AskAi } from './ask-ai';
 
 interface NavItem { path: string; label: string; icon: string; adminOnly?: boolean }
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, AskAi],
   template: `
     <div class="min-h-dvh lg:pl-[260px]">
       <!-- Sidebar -->
@@ -65,6 +66,9 @@ interface NavItem { path: string; label: string; icon: string; adminOnly?: boole
         <span class="muted hidden items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium md:inline-flex dark:border-white/10">
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> All systems normal
         </span>
+        <button class="btn-primary h-10 rounded-full !px-3.5 sm:!px-4" (click)="askOpen.set(true)" aria-haspopup="dialog" [attr.aria-expanded]="askOpen()">
+          <app-icon name="sparkles" [size]="16" /> Ask AI
+        </button>
         <button class="btn-ghost h-10 w-10 !px-0" (click)="ui.dark.set(!ui.dark())" [attr.aria-label]="ui.dark() ? 'Switch to light mode' : 'Switch to dark mode'">
           <app-icon [name]="ui.dark() ? 'sun' : 'moon'" [size]="18" />
         </button>
@@ -74,12 +78,15 @@ interface NavItem { path: string; label: string; icon: string; adminOnly?: boole
       <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
         <router-outlet />
       </main>
+
+      @if (askOpen()) { <app-ask-ai (closed)="askOpen.set(false)" /> }
     </div>
   `,})
 export class Shell {
   protected auth = inject(AuthService);
   protected ui = inject(UiService);
   protected open = signal(false);
+  protected askOpen = signal(false);
   protected demo = environment.useMock;
 
   private items: NavItem[] = [

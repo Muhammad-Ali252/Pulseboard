@@ -27,6 +27,8 @@ const PATHS: Record<string, string> = {
   activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
   trendDown: 'm22 17-8.5-8.5-5 5L2 7m20 10h-6m6 0v-6',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  sparkles: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6z',
+  send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',
 };
 
 @Component({

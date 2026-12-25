@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { ActivityItem, Customer, DashboardSummary, ListQuery, MonthlyReportRow, Order, OrderStatus, Paged, User } from './models';
+import { ActivityItem, AiStatus, AskResponse, Customer, DashboardSummary, ListQuery, MonthlyReportRow, Order, OrderStatus, Paged, User } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -30,6 +30,9 @@ export class ApiService {
 
   orders(q?: ListQuery) { return this.http.get<Paged<Order>>(`${this.base}/orders`, { params: this.params(q) }); }
   setOrderStatus(id: number, status: OrderStatus) { return this.http.patch<Order>(`${this.base}/orders/${id}/status`, { status }); }
+
+  aiStatus() { return this.http.get<AiStatus>(`${this.base}/ai/status`); }
+  ask(question: string) { return this.http.post<AskResponse>(`${this.base}/ask`, { question }); }
 
   resetDemo() { return this.http.post<void>(`${this.base}/demo/reset`, {}); }
 }

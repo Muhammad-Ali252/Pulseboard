@@ -90,3 +90,34 @@ export interface ListQuery {
 
 export const PLANS: Plan[] = ['Starter', 'Pro', 'Business', 'Enterprise'];
 export const PLAN_PRICE: Record<Plan, number> = { Starter: 19, Pro: 49, Business: 129, Enterprise: 399 };
+
+// ---- "Ask your data" AI assistant ----
+export type AiMode = 'claude' | 'demo';
+
+export interface ChartSpec {
+  type: 'line' | 'bar';
+  title: string;
+  labels: string[];
+  values: number[];
+  unit: 'usd' | 'count';
+}
+
+export interface ToolCall {
+  name: string;
+  summary: string;
+}
+
+export interface AskResponse {
+  answer: string;
+  chart: ChartSpec | null;
+  toolCalls: ToolCall[];
+  mode: AiMode;
+  remainingToday: number;
+}
+
+export interface AiStatus {
+  mode: AiMode;
+  remainingToday: number;
+  dailyLimit: number;
+  maxQuestionLength: number;
+}

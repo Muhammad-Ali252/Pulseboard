@@ -1,6 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpRequest, HttpResponse } from '@angular/common/http';
 import { Observable, delay, dematerialize, materialize, of, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { AiMockError, aiStatus, ask } from './mock-ai';
 import { DemoDb, loadDb, resetDb, saveDb } from './mock-db';
 import { Customer, DashboardSummary, MonthlyReportRow, Order, Paged, Plan, PLAN_PRICE, PLANS, Role, User } from './models';
 
@@ -199,6 +200,15 @@ const routes: Route[] = [
       if (!['Paid', 'Pending', 'Failed', 'Refunded'].includes(req.body?.status)) fail(400, 'Invalid status.');
       o.status = req.body.status; log(role, `marked ${o.number} as`, o.status);
       return write(o);
+    },
+  },
+
+  // "Ask your data" AI assistant (demo answers, same shapes as the API)
+  { method: 'GET', path: /^\/ai\/status$/, handler: () => aiStatus() },
+  {
+    method: 'POST', path: /^\/ask$/, handler: req => {
+      try { return ask(db, req.body?.question); }
+      catch (e) { return e instanceof AiMockError ? fail(e.status, e.message) : fail(500, 'Unexpected server error.'); }
     },
   },
 
