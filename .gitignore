@@ -1,0 +1,18 @@
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+*.log
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+appsettings.*.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
